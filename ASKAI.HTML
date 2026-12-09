@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device And Internet Access</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>VISILY AI</h1>
+        <p>AI-Powered Design and Prototyping</p>
+    </header>
+
+    <nav>
+    <a href="index.html">Home</a>
+    <a href="Audience.html">Target Audience</a>
+    <a href="theme.html">Theme</a>
+    <a href="ASKAI.HTML">Ask AI</a>
+    <a href="tutorial.html">Tutorials</a>
+    <a href="Design.html">Design Tips</a>
+    <a href="FAQ.html">FAQ</a>
+</nav>
+
+    <main class="chat-container">
+
+        <h2>Chat with Visily AI</h2>
+        <p class="welcome">Hello! I am Visily AI Assistant. How can I help you today?</p>
+
+        <div class="chat-box" id="chatBox">
+
+            <div class="bot-message">
+                Hello! Welcome to Visily AI. You can ask me about
+                website design, UI/UX, and prototyping.
+            </div>
+
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput"
+                placeholder="Type your message here...">
+
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+    </main>
+
+
+    <script>
+
+        function sendMessage() {
+
+            let input = document.getElementById("userInput");
+            let chatBox = document.getElementById("chatBox");
+
+            let message = input.value.trim();
+
+            if (message === "") {
+                return;
+            }
+
+        
+            let userDiv = document.createElement("div");
+            userDiv.className = "user-message";
+            userDiv.textContent = message;
+
+            chatBox.appendChild(userDiv);
+
+            let reply = "";
+
+            let question = message.toLowerCase();
+
+            if (question.includes("hello") || question.includes("hi")) {
+                reply = "Hello! Nice to meet you. How can I assist you today?";
+            }
+
+            else if (question.includes("visily")) {
+                reply = "Visily AI is a design tool that helps users create website and app designs easily.";
+            }
+
+            else if (question.includes("design")) {
+                reply = "You can start designing by choosing a template or creating your own layout.";
+            }
+
+            else if (question.includes("ui") || question.includes("ux")) {
+                reply = "UI means User Interface, while UX means User Experience. Both are important in creating a good website.";
+            }
+
+            else if (question.includes("prototype")) {
+                reply = "A prototype is an early model of a website or application used to test how it works.";
+            }
+
+            else if (question.includes("help")) {
+                reply = "Of course! You can ask me about website design, UI/UX, or prototyping.";
+            }
+
+            else if (question.includes("thank")) {
+                reply = "You're welcome! Feel free to ask me another question.";
+            }
+
+            else {
+                reply = "Thank you for your question! I am a simple Visily AI demo chatbot. Try asking me about design, UI/UX, or prototyping.";
+            }
+
+         
+            let botDiv = document.createElement("div");
+            botDiv.className = "bot-message";
+            botDiv.textContent = reply;
+
+            chatBox.appendChild(botDiv);
+
+        
+            input.value = "";
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+      
+        document.getElementById("userInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        });
+
+    </script>
+    
+     <footer>
+        <p>V© 2026  Moreen Jade Natiguing. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
